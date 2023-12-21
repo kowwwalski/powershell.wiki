@@ -14,7 +14,7 @@
 `Get-WmiObject Win32_ComputerSystem -ComputerName %pcname% | Select-Object -ExpandProperty username`
 
 ### Get AD names from logins list
-`get-content "%logins-list%.txt" | foreach-object {get-aduser -i $_}|select-object name >%output_names%.txt`
+`get-content "%logins-list%.txt" | foreach-object {get-aduser -identity $_}|select-object name >%output_names%.txt`
 
 ### Get AD email by CN
 `Get-ADObject -filter {cn -eq "username"} -properties *|Select-Object mail`
