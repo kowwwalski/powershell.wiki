@@ -21,3 +21,7 @@
 
 ### Get AD email by FIO
 `import-csv -path %fio-list%.csv|ForEach-Object{get-adobject -filter "name -like '*$($_.name)*'" -properties *}|Select-Object mail|export-csv %output%.csv`
+
+### Get emails and FIOs by login
+`Get-Content logins_list.txt | ForEach-Object {get-aduser -Identity $_ -Properties * } | Select-Object emailaddress, extensionAttribute2 | Export-Csv some\export\path\output.csv -Encoding UTF8 -Delimiter ","`
+(_extensionAttribute2_ is where we store FIOs)
