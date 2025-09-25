@@ -8,7 +8,7 @@
 `get-childitem * -exclude *.tmp, *.temp|select-object name, length`
 
 ### Get installed software list
-`get-wmiobject -class win32_product -computername %compname%|select-object name >%outputfile%.txt`
+`Get-Package -ProviderName msi, programs | Select-Object Name, Version, ProviderName`
 
 ### Get logged in users
 `Get-WmiObject Win32_ComputerSystem -ComputerName %pcname% | Select-Object -ExpandProperty username`
